@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#"
+    xmlns:ftn="http://www.ftnydro.com/CIM15/2010/extension#">
+
+    <!-- ======================= -->
+    <!-- ConnectivityNode       -->
+    <!-- ======================= -->
+    <cim:ConnectivityNode rdf:ID="CN_1">
+        <cim:IdentifiedObject.mRID>CN_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Node_1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.aliasName>Main_Node</cim:IdentifiedObject.aliasName>
+        <cim:ConnectivityNode.description>Primary feeder node</cim:ConnectivityNode.description>
+    </cim:ConnectivityNode>
+
+
+    <!-- ======================= -->
+    <!-- PerLengthSequenceImpedance -->
+    <!-- ======================= -->
+    <cim:PerLengthSequenceImpedance rdf:ID="PLSI_1">
+        <cim:IdentifiedObject.mRID>PLSI_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Impedance_1</cim:IdentifiedObject.name>
+
+        <cim:PerLengthSequenceImpedance.r>0.12</cim:PerLengthSequenceImpedance.r>
+        <cim:PerLengthSequenceImpedance.r0>0.15</cim:PerLengthSequenceImpedance.r0>
+        <cim:PerLengthSequenceImpedance.x>0.08</cim:PerLengthSequenceImpedance.x>
+        <cim:PerLengthSequenceImpedance.x0>0.09</cim:PerLengthSequenceImpedance.x0>
+
+        <cim:PerLengthSequenceImpedance.bch>0.0001</cim:PerLengthSequenceImpedance.bch>
+        <cim:PerLengthSequenceImpedance.b0ch>0.00005</cim:PerLengthSequenceImpedance.b0ch>
+        <cim:PerLengthSequenceImpedance.gch>0</cim:PerLengthSequenceImpedance.gch>
+        <cim:PerLengthSequenceImpedance.g0ch>0</cim:PerLengthSequenceImpedance.g0ch>
+    </cim:PerLengthSequenceImpedance>
+
+
+    <!-- ======================= -->
+    <!-- ACLineSegment          -->
+    <!-- ======================= -->
+    <cim:ACLineSegment rdf:ID="ACLS_1">
+        <cim:IdentifiedObject.mRID>ACLS_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>AC_Line_1</cim:IdentifiedObject.name>
+
+        <cim:Conductor.length>1500</cim:Conductor.length>
+
+        <cim:ACLineSegment.r>0.2</cim:ACLineSegment.r>
+        <cim:ACLineSegment.r0>0.25</cim:ACLineSegment.r0>
+        <cim:ACLineSegment.x>0.1</cim:ACLineSegment.x>
+        <cim:ACLineSegment.x0>0.12</cim:ACLineSegment.x0>
+
+        <cim:ACLineSegment.bch>0.0002</cim:ACLineSegment.bch>
+        <cim:ACLineSegment.b0ch>0.0001</cim:ACLineSegment.b0ch>
+        <cim:ACLineSegment.gch>0</cim:ACLineSegment.gch>
+        <cim:ACLineSegment.g0ch>0</cim:ACLineSegment.g0ch>
+
+        <cim:ACLineSegment.PerLengthImpedance rdf:resource="#PLSI_1"/>
+    </cim:ACLineSegment>
+
+
+    <!-- ======================= -->
+    <!-- DCLineSegment          -->
+    <!-- ======================= -->
+    <cim:DCLineSegment rdf:ID="DCLS_1">
+        <cim:IdentifiedObject.mRID>DCLS_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>DC_Line_1</cim:IdentifiedObject.name>
+        <cim:Conductor.length>800</cim:Conductor.length>
+    </cim:DCLineSegment>
+
+
+    <!-- ======================= -->
+    <!-- SeriesCompensator      -->
+    <!-- ======================= -->
+    <cim:SeriesCompensator rdf:ID="SC_1">
+        <cim:IdentifiedObject.mRID>SC_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Series_Comp_1</cim:IdentifiedObject.name>
+
+        <cim:SeriesCompensator.r>0.01</cim:SeriesCompensator.r>
+        <cim:SeriesCompensator.r0>0.015</cim:SeriesCompensator.r0>
+        <cim:SeriesCompensator.x>0.03</cim:SeriesCompensator.x>
+        <cim:SeriesCompensator.x0>0.04</cim:SeriesCompensator.x0>
+    </cim:SeriesCompensator>
+
+
+    <!-- ======================= -->
+    <!-- Terminals              -->
+    <!-- ======================= -->
+
+    <!-- Terminal za ACLineSegment -->
+    <cim:Terminal rdf:ID="T_1">
+        <cim:IdentifiedObject.mRID>T_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal_AC_1</cim:IdentifiedObject.name>
+
+        <cim:Terminal.ConductingEquipment rdf:resource="#ACLS_1"/>
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_1"/>
+    </cim:Terminal>
+
+    <!-- Terminal za DCLineSegment -->
+    <cim:Terminal rdf:ID="T_2">
+        <cim:IdentifiedObject.mRID>T_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal_DC_1</cim:IdentifiedObject.name>
+
+        <cim:Terminal.ConductingEquipment rdf:resource="#DCLS_1"/>
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_1"/>
+    </cim:Terminal>
+
+</rdf:RDF>

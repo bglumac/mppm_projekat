@@ -1,0 +1,86 @@
+﻿<delta id="0">
+  <operations>
+    <operation type="insert">
+      <ResourceDescriptions count="7">
+        <ResourceDescription>
+          <id gid="0x00000002ffffffff" type="CONNODE" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="CN_1" />
+            <Property id="IDOBJ_NAME" value="Node_1" />
+            <Property id="IDOBJ_ALIASNAME" value="Main_Node" />
+            <Property id="CONNODE_DESCRIPTION" value="Primary feeder node" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000006ffffffff" type="PLSI" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="PLSI_1" />
+            <Property id="IDOBJ_NAME" value="Impedance_1" />
+            <Property id="PLSI_B0CH" value="5E-05" />
+            <Property id="PLSI_BCH" value="0.0001" />
+            <Property id="PLSI_G0CH" value="0" />
+            <Property id="PLSI_GCH" value="0" />
+            <Property id="PLSI_R" value="0.12" />
+            <Property id="PLSI_R0" value="0.15" />
+            <Property id="PLSI_X" value="0.08" />
+            <Property id="PLSI_X0" value="0.09" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000005ffffffff" type="SERIESCOMP" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="SC_1" />
+            <Property id="IDOBJ_NAME" value="Series_Comp_1" />
+            <Property id="SERIESCOMP_R" value="0.01" />
+            <Property id="SERIESCOMP_R0" value="0.015" />
+            <Property id="SERIESCOMP_X" value="0.03" />
+            <Property id="SERIESCOMP_X0" value="0.04" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000004ffffffff" type="ACL" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="ACLS_1" />
+            <Property id="IDOBJ_NAME" value="AC_Line_1" />
+            <Property id="CONDUCTOR_LENGTH" value="1500" />
+            <Property id="ACL_B0CH" value="0.0001" />
+            <Property id="ACL_BCH" value="0.0002" />
+            <Property id="ACL_G0CH" value="0" />
+            <Property id="ACL_GCH" value="0" />
+            <Property id="ACL_R" value="0.2" />
+            <Property id="ACL_R0" value="0.25" />
+            <Property id="ACL_X" value="0.1" />
+            <Property id="ACL_X0" value="0.12" />
+            <Property id="ACL_PLI" value="0x00000006ffffffff" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000003ffffffff" type="DCL" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="DCLS_1" />
+            <Property id="IDOBJ_NAME" value="DC_Line_1" />
+            <Property id="CONDUCTOR_LENGTH" value="800" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000001ffffffff" type="TERMINAL" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="T_1" />
+            <Property id="IDOBJ_NAME" value="Terminal_AC_1" />
+            <Property id="TERMINAL_CONNODE" value="0x00000002ffffffff" />
+            <Property id="TERMINAL_CONDUCTINGEQUIPMENT" value="0x00000004ffffffff" />
+          </Properties>
+        </ResourceDescription>
+        <ResourceDescription>
+          <id gid="0x00000001fffffffe" type="TERMINAL" />
+          <Properties>
+            <Property id="IDOBJ_MRID" value="T_2" />
+            <Property id="IDOBJ_NAME" value="Terminal_DC_1" />
+            <Property id="TERMINAL_CONNODE" value="0x00000002ffffffff" />
+            <Property id="TERMINAL_CONDUCTINGEQUIPMENT" value="0x00000003ffffffff" />
+          </Properties>
+        </ResourceDescription>
+      </ResourceDescriptions>
+    </operation>
+  </operations>
+</delta>
